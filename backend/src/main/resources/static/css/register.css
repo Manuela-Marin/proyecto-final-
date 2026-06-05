@@ -1,0 +1,78 @@
+:root {
+    --bg-dark: #0f1117;
+    --accent-blue: #00d4ff;
+    --accent-green: #00ff9f;
+    --text-main: #ffffff;
+    --text-dim: #b0b3b8;
+    --glass: rgba(15, 17, 23, 0.75);
+}
+
+.register-body {
+    background: radial-gradient(circle at top, #1a1d25 0%, var(--bg-dark) 70%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-card {
+    width: 420px;
+    border-radius: 16px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    padding: 2rem;
+}
+
+.register-card input {
+    background-color: #1a1d25;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-main);
+    border-radius: 10px;
+}
+
+.register-card input:focus {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 255, 159, 0.2);
+    background-color: #1a1d25;
+    color: var(--text-main);
+}
+
+.register-card .btn-success {
+    background: var(--accent-green);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.register-card .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 255, 159, 0.4);
+}
+
+.register-card h3,
+.register-card label {
+    color: var(--text-main);
+}
+
+.register-card a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.register-card a:hover {
+    text-decoration: underline;
+    color: #66e6ff;
+}
+
+.register-card hr {
+    border-color: rgba(255,255,255,0.1);
+}
+
+.register-card small {
+    color: var(--text-dim);
+}

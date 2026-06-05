@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Roles</title>
+
+    <link rel="stylesheet" th:href="@{/css/roles.css}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>Listado de Roles</h2>
+
+    <a th:href="@{/roles/create}" class="btn btn-success mb-3">
+        Crear Rol
+    </a>
+
+    <div class="card-container">
+
+        <div class="role-card" th:each="r : ${roles}">
+
+            <h4 th:text="${r.name}"></h4>
+
+            <p>Permisos:</p>
+
+            <div>
+                <span class="badge"
+                      th:each="p : ${r.permissions}"
+                      th:text="${p.name}">
+                </span>
+            </div>
+
+            <a th:href="@{'/roles/delete/' + ${r.id}}"
+               class="btn btn-danger btn-sm mt-2">
+                Eliminar
+            </a>
+
+            <a th:href="@{'/roles/edit/' + ${r.id}}"
+               class="btn btn-warning btn-sm mt-2">
+                Editar permisos
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

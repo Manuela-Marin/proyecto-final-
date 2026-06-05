@@ -1,0 +1,80 @@
+:root {
+    --bg-dark: #0f1117;
+    --accent-blue: #00d4ff;
+    --text-main: #ffffff;
+    --text-dim: #b0b3b8;
+    --glass: rgba(15, 17, 23, 0.75);
+}
+
+body {
+    background: radial-gradient(circle at top, #1a1d25 0%, var(--bg-dark) 70%);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    margin-top: 60px;
+}
+
+.table-container {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-main);
+}
+
+table th {
+    color: var(--accent-blue);
+    font-weight: 600;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.badge {
+    background: var(--accent-blue);
+    color: #000;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.btn-accent {
+    background: var(--accent-blue);
+    color: #000;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: none;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-secondary-custom {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+.btn-secondary-custom:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

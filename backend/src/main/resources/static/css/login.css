@@ -1,0 +1,63 @@
+:root {
+    --bg-dark: #0f1117;
+    --accent-blue: #00d4ff;
+    --text-main: #ffffff;
+    --text-dim: #b0b3b8;
+    --glass: rgba(15, 17, 23, 0.75);
+}
+
+.login-body {
+    background: radial-gradient(circle at top, #1a1d25 0%, var(--bg-dark) 70%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 400px;
+    border-radius: 16px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    padding: 2rem;
+}
+
+.login-card input {
+    background-color: #1a1d25;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-main);
+}
+
+.login-card input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.2);
+    background-color: #1a1d25;
+    color: var(--text-main);
+}
+
+.login-card .btn-primary {
+    background: var(--accent-blue);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.login-card .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+}
+
+
+.login-card h3,
+.login-card label {
+    color: var(--text-main);
+}
+
+.login-card p,
+.login-card small {
+    color: var(--text-dim);
+}

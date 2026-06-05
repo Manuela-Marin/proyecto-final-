@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitApp | Evolution</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+
+<body class="bg-main">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top nav-glass py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/static}">
+            FIT<span class="text-primary">APP</span>
+        </a>
+
+        <div class="ms-auto">
+            <div sec:authorize="isAnonymous()">
+                <a th:href="@{/auth/login}" class="btn btn-link-custom me-3">Login</a>
+                <a th:href="@{/auth/register}" class="btn btn-accent">Empezar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero d-flex align-items-center">
+    <div class="container text-center reveal">
+
+        <h1 class="display-1 fw-bold mb-4">
+            ENTRENAMIENTO <br>
+            <span class="text-gradient">BASADO EN DATOS</span>
+        </h1>
+
+        <p class="lead mb-5 mx-auto text-dim" style="max-width: 650px;">
+            Registra, analiza y mejora tu rendimiento con una herramienta diseñada para llevar
+            control real de tu progreso físico.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap mb-5">
+            <a th:href="@{/auth/register}" class="btn btn-accent px-5 py-3">
+                Empezar gratis
+            </a>
+            <a href="#features" class="btn btn-outline-hero">
+                Ver cómo funciona
+            </a>
+        </div>
+
+        <!-- espacio visual -->
+        <div style="height: 60px;"></div>
+
+    </div>
+</header>
+
+<!-- BLOQUE TRANSICIÓN -->
+<section class="py-5 text-center">
+    <div class="container reveal">
+        <p class="text-dim mb-0">
+            Diseñado para personas que quieren entrenar con propósito, no por intuición.
+        </p>
+    </div>
+</section>
+
+<!-- INFO -->
+<section class="section-padding bg-white text-dark">
+    <div class="container">
+
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8 reveal">
+                <h2 class="fw-bold mb-4">¿Por qué FitApp?</h2>
+                <p class="text-muted fs-5">
+                    La mayoría entrena sin medir nada. FitApp te permite entender tu progreso,
+                    tomar decisiones y mejorar de forma consistente.
+                </p>
+            </div>
+        </div>
+
+        <div class="row align-items-center gx-5">
+            <div class="col-lg-6 reveal-left">
+                <div class="p-5 bg-light rounded-4 shadow-sm">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-check2-circle text-primary me-2"></i>
+                        Nuestra visión
+                    </h4>
+                    <p class="mb-0">
+                        Hacer accesible el entrenamiento inteligente mediante métricas claras
+                        y herramientas simples.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mt-4 mt-lg-0 reveal-right">
+                <p class="fs-5 text-muted">
+                    No necesitas ser atleta profesional para entrenar como uno.
+                    Solo necesitas datos, consistencia y una herramienta adecuada.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section-padding text-white">
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <h2 class="fw-bold">Todo lo que necesitas</h2>
+            <p class="text-dim">En un solo lugar</p>
+        </div>
+
+        <div class="row g-5">
+
+            <div class="col-md-4 reveal">
+                <i class="bi bi-graph-up display-5 text-primary"></i>
+                <h5 class="mt-4">Seguimiento real</h5>
+                <p class="text-dim">
+                    Visualiza tu progreso con métricas claras y evolución continua.
+                </p>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <i class="bi bi-journal-check display-5 text-primary"></i>
+                <h5 class="mt-4">Organización</h5>
+                <p class="text-dim">
+                    Estructura tus rutinas y mantén control de cada sesión.
+                </p>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <i class="bi bi-lightning-charge display-5 text-primary"></i>
+                <h5 class="mt-4">Optimización</h5>
+                <p class="text-dim">
+                    Mejora tu rendimiento con decisiones basadas en datos.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section-padding text-center bg-dark text-white">
+    <div class="container reveal">
+
+        <h2 class="mb-4">
+            Empieza a entrenar con inteligencia
+        </h2>
+
+        <p class="text-dim mb-5">
+            Crea tu cuenta y comienza a registrar tu progreso desde hoy.
+        </p>
+
+        <a th:href="@{/auth/register}"
+           class="btn btn-accent btn-lg px-5 py-3 rounded-pill">
+            Crear cuenta gratis
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER SIMPLE -->
+<footer class="py-4 text-center text-dim">
+    <small>© 2026 FitApp</small>
+</footer>
+
+<script th:src="@{/js/home.js}"></script>
+
+</body>
+</html>

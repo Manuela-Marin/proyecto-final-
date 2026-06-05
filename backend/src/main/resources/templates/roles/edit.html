@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editar Rol</title>
+    <link rel="stylesheet" th:href="@{/css/forms.css}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>Editar Rol</h2>
+
+    <form th:action="@{/roles/update}" method="post">
+
+        <!-- ID oculto -->
+        <input type="hidden" name="roleId" th:value="${role.id}"/>
+
+        <!-- Nombre -->
+        <label>Nombre del rol</label>
+        <input type="text"
+               class="form-control mb-3"
+               th:value="${role.name}"
+               name="name"
+               readonly/>
+
+        <!-- PERMISOS -->
+        <label>Permisos</label>
+
+        <select name="permissions" multiple class="form-control mb-3">
+
+            <option th:each="p : ${permissions}"
+                    th:value="${p.id}"
+                    th:text="${p.name}"
+                    th:selected="${role.permissions.contains(p)}">
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn btn-success">
+            Guardar cambios
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
