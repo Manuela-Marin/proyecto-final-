@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 interface AuthState {
   user: string | null;
   token: string | null;
-  role: 'ADMIN' | 'TRAINER' | 'CLIENT' | null;
+  role: 'ADMIN' | 'COACH' | 'USER' | null;
   isAuthenticated: boolean;
 }
 
