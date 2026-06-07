@@ -24,6 +24,7 @@ const Login = () => {
         navigate('/');
       }
     } catch (err) {
+      console.error('Error de autenticación:', err);
       setError('Credenciales inválidas. Por favor intenta de nuevo.');
     } finally {
       setLoading(false);
