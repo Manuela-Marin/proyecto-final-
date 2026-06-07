@@ -3,7 +3,6 @@ import PersonIcon from '@mui/icons-material/Person'
 import EmailIcon from '@mui/icons-material/Email'
 import BadgeIcon from '@mui/icons-material/Badge'
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import { useAppContext } from '../context/AppContext'
 import PageHeader from '../components/PageHeader'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../context/store'
@@ -21,7 +20,6 @@ const roleColors: Record<string, 'error' | 'warning' | 'primary'> = {
 }
 
 export default function ProfileView() {
-    const { user } = useAppContext()
     const reduxAuth = useSelector((state: RootState) => state.auth)
 
     const initials = user.name

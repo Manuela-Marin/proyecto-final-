@@ -1,5 +1,4 @@
 import {ThemeProvider, CssBaseline} from '@mui/material'
-import {AppProvider} from './context/AppContext'
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './context/store';
@@ -12,9 +11,7 @@ export default function App() {
       <PersistGate loading={null} persistor={persistor}>
           <ThemeProvider theme={theme}>
               <CssBaseline />
-              <AppProvider>
-                  <AppRouter/>
-              </AppProvider>
+              <AppRouter/>
           </ThemeProvider>
       </PersistGate>
     </Provider>
