@@ -5,7 +5,12 @@ export interface Exercise {
     duration: number
     difficultyLevel: number
     urlVideo: string
-    exerciseType: string
+    exerciseType: ExerciseType | null
+}
+
+export interface ExerciseType {
+    id: number
+    name: string
 }
 
 export interface Routine {
@@ -14,7 +19,6 @@ export interface Routine {
     description: string
     creationDate: string
     isPredefined: boolean
-    exerciseCount: number
 }
 
 export interface SportEvent {
@@ -23,7 +27,7 @@ export interface SportEvent {
     description: string
     date: string
     capacity: number
-    placeName: string
+    place: Pick<Place, 'id' | 'name'> | null
 }
 
 export interface Place {
@@ -41,11 +45,20 @@ export interface Progress {
     realTime: number
     effort: number
     notes: string
-    routineName: string
+    routine: Pick<Routine, 'id' | 'name'> | null
+    user: Pick<User, 'id' | 'name'> | null
+}
+
+export interface User {
+    id: number
+    name: string
+    email: string
+    roles: string[]
 }
 
 export interface CurrentUser {
     id: number
     name: string
     email: string
+    roles: string[]
 }

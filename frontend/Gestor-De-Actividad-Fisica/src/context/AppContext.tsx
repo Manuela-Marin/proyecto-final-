@@ -12,6 +12,7 @@ const defaultUser: CurrentUser = {
     id: 1,
     name: 'Manuela Marin',
     email: 'manuela@fitapp.com',
+    roles: ['USER'],
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
