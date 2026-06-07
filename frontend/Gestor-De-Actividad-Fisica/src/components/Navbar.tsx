@@ -1,7 +1,8 @@
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { AppBar, Toolbar, Typography, Button, Box, Avatar, Container,} from '@mui/material'
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter"
-import {useAppContext} from "../context/AppContext"
+import { useSelector } from 'react-redux'
+import type { RootState } from '../context/store'
 
 const navItems = [
     { label: 'Inicio', path: '/'},
@@ -13,8 +14,7 @@ const navItems = [
 
 export default function Navbar() {
     const location = useLocation()
-    const { user } = useAppContext()
-
+    const auth = useSelector((state: RootState) => state.auth)
     return (
         <AppBar position="sticky" color="default" elevation={0} sx={{borderBottom: 1, borderColor: 'divider', bgcolor:'background.paper'}}>
             <Container maxWidth="lg">
@@ -38,11 +38,11 @@ export default function Navbar() {
                     <Box sx={{flexGrow: {xs: 1, md: 0}}}/>
                     <Button component={RouterLink} to="/perfil" sx={{textTransform: 'none', gap: 1,}} color="inherit">
                         <Avatar sx={{width: 32, height: 32, bgcolor: 'primary.main', fontSize: 14}}>
-                            {user.name.charAt(0)}
+                            {auth.user?.charAt(0) ?? 'U'}
                         </Avatar>
                         <Box sx={{display: {xs: 'none', sm: 'block'}, textAlign: 'left'}}>
                             <Typography variant="body2" sx={{fontWeight: 600, lineHeight: 1.1}}>
-                                {user.name}
+                                {auth.user ?? 'Usuario'}
                             </Typography>
                         </Box>
                     </Button>

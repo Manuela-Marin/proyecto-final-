@@ -7,8 +7,8 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import StatCard from '../components/StatCard'
 import PageHeader from '../components/PageHeader'
-import { useAppContext } from '../context/AppContext'
-
+import { useSelector } from 'react-redux'
+import type { RootState } from '../context/store'
 
 const stats = [
     {label: 'Rutinas activas', value: '3', icon: <EventIcon/>},
@@ -44,7 +44,7 @@ const quickLinks = [
 ]
 
 export default function HomeView() {
-    const {user} = useAppContext()
+    const auth = useSelector((state: RootState) => state.auth)
     return (
         <Container maxWidth="lg" sx={{py: 5}}>
             {/*Hero welcome*/}
@@ -54,7 +54,7 @@ export default function HomeView() {
                 <Box sx={{display: 'flex', alignItems: 'center', gap: 1.5, mb: 1}}>
                    <EmojiEventsIcon sx={{fontSize: 32}}/>
                    <Typography variant="h4" component="h1" sx={{fontWeight: 800}}>
-                        ¡Bienvenido, {user.name.split(' ')[0]}!
+                        ¡Bienvenido, {auth.user?.split(' ')[0] ?? 'Usuario'}!
                    </Typography>
                 </Box>
                 <Typography variant="body1" sx={{opacity: 0.85, maxWidth:520}}>
