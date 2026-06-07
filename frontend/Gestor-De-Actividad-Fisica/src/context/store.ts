@@ -1,6 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import authReducer from './authSlice';
+import {exercisesReducer} from './exercisesSlice'
+import {routinesReducer} from './routinesSlice'
+import {eventsReducer} from './eventsSlice'
+import {progressReducer} from './progressSlice'
 
 const customLocalStorage = {
   getItem: (key: string): Promise<string | null> => {
@@ -27,6 +31,10 @@ const persistedAuthReducer = persistReducer(persistConfig, authReducer);
 export const store = configureStore({
   reducer: {
     auth: persistedAuthReducer,
+    exercises: exercisesReducer,
+    routines: routinesReducer,
+    events: eventsReducer,
+    progress: progressReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

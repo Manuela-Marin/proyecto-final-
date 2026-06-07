@@ -15,7 +15,9 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
                     <Typography variant="h6" component="h3" sx={{fontWeight: 700}}>
                         {exercise.name}
                     </Typography>
-                    <Chip label={exercise.exerciseType} color="primary" size="small"/>
+                    {exercise.exerciseType && (
+                        <Chip label={exercise.exerciseType ? exercise.exerciseType.name : 'Sin tipo'} color="primary" size="small"/>
+                    )}
                 </Box>
                 <Typography variant="body2" color="text.secondary" sx={{mb: 2 }}>
                     {exercise.description}
@@ -32,9 +34,11 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
                 </Box>
             </CardContent>
             <CardActions>
-                <Button size="small" startIcon={<PlayCircleOutlineIcon/>} href={exercise.urlVideo} target="_blank" rel="noopener noreferrer">
-                    Ver video
-                </Button>
+                {exercise.urlVideo && (
+                    <Button size="small" startIcon={<PlayCircleOutlineIcon/>} href={exercise.urlVideo} target="_blank" rel="noopener noreferrer">
+                        Ver video
+                    </Button>
+                )}
             </CardActions>
         </Card>
     )

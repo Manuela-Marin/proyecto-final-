@@ -1,23 +1,24 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {ThemeProvider, CssBaseline} from '@mui/material'
+import {AppProvider} from './context/AppContext'
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './context/store';
-import Login from './views/Login';
+import AppRouter from './router'
+import theme from './theme'
 
-function App() {
+export default function App() {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <BrowserRouter>
-          <Routes>
-            {/* Ruta raíz y login apuntando a tu componente definitivo */}
-            <Route path="/" element={<Login />} />
-            <Route path="/login" element={<Login />} />
-          </Routes>
-        </BrowserRouter>
+          <ThemeProvider theme={theme}>
+              <CssBaseline />
+              <AppProvider>
+                  <AppRouter/>
+              </AppProvider>
+          </ThemeProvider>
       </PersistGate>
     </Provider>
   );
 }
 
-export default App;
+

@@ -12,7 +12,7 @@ export default function EventCard({ event }: EventCardProps) {
     return (
         <Card variant="outlined" sx={{height: '100%'}}>
             <CardContent>
-                <Typography variant="h3" sx={{fontWeight: 700, mb: 1}}>
+                <Typography variant="h6" component="h3" sx={{fontWeight: 700, mb: 1}}>
                     {event.name}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -25,7 +25,7 @@ export default function EventCard({ event }: EventCardProps) {
                     </Box>
                     <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5}}>
                         <PlaceIcon fontSize="small"/>
-                        <Typography variant="body2">{event.placeName}</Typography>
+                        <Typography variant="body2">{event.place ? event.place.name: 'Sin lugar'}</Typography>
                     </Box>
                     <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5}}>
                         <GroupIcon fontSize="small"/>
