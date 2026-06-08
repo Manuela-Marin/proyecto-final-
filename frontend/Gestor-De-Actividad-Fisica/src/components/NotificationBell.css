@@ -1,0 +1,32 @@
+.notification-header {
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--mui-palette-background-paper);
+}
+
+.notification-title {
+    font-weight: 600 !important;
+}
+
+.notification-list {
+    padding: 0 !important;
+}
+
+.notification-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.notification-item.unread {
+    background-color: rgba(25, 118, 210, 0.08); /* mui primary alpha */
+}
+
+.notification-item.unread:hover {
+    background-color: rgba(25, 118, 210, 0.12);
+}

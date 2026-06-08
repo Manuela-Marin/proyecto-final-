@@ -1,0 +1,20 @@
+.MessagesView-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.chat-sidebar {
+    background-color: var(--mui-palette-background-paper);
+}
+
+.chat-bubble-me {
+    background-color: var(--mui-palette-primary-main);
+    color: var(--mui-palette-primary-contrastText);
+    border-radius: 12px 12px 0 12px;
+}
+
+.chat-bubble-other {
+    background-color: var(--mui-palette-background-paper);
+    color: var(--mui-palette-text-primary);
+    border-radius: 12px 12px 12px 0;
+}

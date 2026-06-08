@@ -11,13 +11,8 @@ import NotFoundView from '../views/NotFoundView';
 import Login from '../views/Login';
 import Register from '../views/Register';
 import ProtectedRoute from '../wrappers/ProtectedRoute';
-
-const MockAdminDashboard = () => (
-  <div style={{ padding: '2rem' }}>
-    <h2>Panel de Administración de Actividad Física</h2>
-    <p>Área exclusiva para usuarios con rol de administrador.</p>
-  </div>
-);
+import AdminUsersView from '../views/AdminUsersView';
+import MessagesView from '../views/MessagesView';
 
 const router = createBrowserRouter([
   {
@@ -44,13 +39,14 @@ const router = createBrowserRouter([
           { path: 'rutinas', element: <RoutinesView /> },
           { path: 'eventos', element: <EventsView /> },
           { path: 'progreso', element: <ProgressView /> },
+          { path: 'mensajeria', element: <MessagesView /> },
           { path: 'perfil', element: <ProfileView /> },
         ],
       },
       {
         element: <ProtectedRoute allowedRoles={['ADMIN']} />,
         children: [
-          { path: 'admin/dashboard', element: <MockAdminDashboard /> },
+          { path: 'admin/dashboard', element: <AdminUsersView /> },
         ],
       },
     ],

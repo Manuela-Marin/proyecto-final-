@@ -14,6 +14,7 @@ public class Notification {
 
     private String content;
     private LocalDate date;
+    private boolean isRead = false;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -41,6 +42,14 @@ public class Notification {
 
     public void setDate(LocalDate date) {
         this.date = date;
+    }
+
+    public boolean isRead() {
+        return isRead;
+    }
+
+    public void setRead(boolean read) {
+        isRead = read;
     }
 
     public User getUser() {

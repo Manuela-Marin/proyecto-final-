@@ -1,14 +1,16 @@
 import { Link as RouterLink, useLocation } from 'react-router-dom'
-import { AppBar, Toolbar, Typography, Button, Box, Avatar, Container,} from '@mui/material'
+import { AppBar, Toolbar, Typography, Button, Box, Avatar, Container, IconButton } from '@mui/material'
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter"
 import { useSelector } from 'react-redux'
 import type { RootState } from '../context/store'
+import NotificationBell from './NotificationBell'
 
 const navItems = [
     { label: 'Ejercicios', path: '/app/ejercicios'},
     { label: 'Rutinas', path: '/app/rutinas'},
     { label: 'Eventos', path: '/app/eventos'},
     { label: 'Progreso', path: '/app/progreso'},
+    { label: 'Mensajería', path: '/app/mensajeria'},
 ]
 
 export default function Navbar() {
@@ -40,6 +42,7 @@ export default function Navbar() {
                         })}
                     </Box>
                     <Box sx={{flexGrow: {xs: 1, md: 0}}}/>
+                    {auth.isAuthenticated && <NotificationBell />}
                     {auth.isAuthenticated ? (
                         <Button component={RouterLink} to="/app/perfil" sx={{textTransform: 'none', gap: 1,}} color="inherit">
                             <Avatar sx={{width: 32, height: 32, bgcolor: 'primary.main', fontSize: 14}}>

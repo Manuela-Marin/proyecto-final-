@@ -5,6 +5,9 @@ import {exercisesReducer} from './exercisesSlice'
 import {routinesReducer} from './routinesSlice'
 import {eventsReducer} from './eventsSlice'
 import {progressReducer} from './progressSlice'
+import {notificationsReducer} from './notificationsSlice'
+import {usersReducer} from './usersSlice'
+import {messagesReducer} from './messagesSlice'
 
 const customLocalStorage = {
   getItem: (key: string): Promise<string | null> => {
@@ -35,6 +38,9 @@ export const store = configureStore({
     routines: routinesReducer,
     events: eventsReducer,
     progress: progressReducer,
+    notifications: notificationsReducer,
+    users: usersReducer,
+    messages: messagesReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

@@ -1,11 +1,14 @@
 package com.icesi.tallerJPA.api.dto;
 
+import java.util.List;
+
 public class RoutineDTO {
     private Long id;
     private String name;
     private String description;
     private String creationDate;
     private Boolean isPredefined;
+    private List<WorkoutRoutineDTO> exercises;
 
     public Long getId() {
         return id;
@@ -45,5 +48,13 @@ public class RoutineDTO {
 
     public void setIsPredefined(Boolean isPredefined) {
         this.isPredefined = isPredefined;
+    }
+
+    public List<WorkoutRoutineDTO> getExercises() {
+        return exercises;
+    }
+
+    public void setExercises(List<WorkoutRoutineDTO> exercises) {
+        this.exercises = exercises;
     }
 }

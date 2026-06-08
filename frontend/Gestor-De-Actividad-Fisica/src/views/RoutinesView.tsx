@@ -1,12 +1,15 @@
 import { useEffect, useState, useMemo } from 'react'
-import {Container, Grid, TextField, InputAdornment, Box, ToggleButton, ToggleButtonGroup, Typography,} from '@mui/material'
+import {Container, Grid, TextField, InputAdornment, Box, ToggleButton, ToggleButtonGroup, Typography, IconButton} from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
+import SettingsIcon from '@mui/icons-material/Settings'
 import { useSelector, useDispatch } from 'react-redux'
 import type { AppDispatch, RootState } from '../context/store'
 import { fetchRoutinesThunk } from '../context/routinesSlice'
 import RoutineCard from '../components/RoutineCard'
 import PageHeader from '../components/PageHeader'
 import DataStateWrapper from '../wrappers/DataStateWrapper'
+import RoutineExerciseManager from '../components/RoutineExerciseManager'
+import { type Routine } from '../types'
 
 type Filter = 'all' | 'predefined' | 'custom'
 
@@ -18,6 +21,10 @@ export default function RoutinesView() {
 
     const [search, setSearch] = useState('')
     const [filter, setFilter] = useState<Filter>('all')
+
+    // UI State para gestión de ejercicios
+    const [selectedRoutine, setSelectedRoutine] = useState<Routine | null>(null)
+    const [managerOpen, setManagerOpen] = useState(false)
 
     useEffect(() => {
         dispatch(fetchRoutinesThunk())
@@ -69,12 +76,33 @@ export default function RoutinesView() {
                     <Grid container spacing={3}>
                         {filtered.map((routine) => (
                             <Grid size={{ xs: 12, sm: 6, md: 4}} key={routine.id}>
-                                <RoutineCard routine={routine} />
+                                <Box sx={{ position: 'relative' }}>
+                                    <RoutineCard routine={routine} />
+                                    <IconButton 
+                                        size="small" 
+                                        sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'background.paper', '&:hover': { bgcolor: 'action.hover' } }}
+                                        onClick={() => {
+                                            setSelectedRoutine(routine)
+                                            setManagerOpen(true)
+                                        }}
+                                    >
+                                        <SettingsIcon fontSize="small" color="primary" />
+                                    </IconButton>
+                                </Box>
                             </Grid>
                         ))}
                     </Grid>
                 </>
             </DataStateWrapper>
+
+            {/* Manager Dialog */}
+            {selectedRoutine && (
+                <RoutineExerciseManager 
+                    open={managerOpen}
+                    onClose={() => setManagerOpen(false)}
+                    routine={selectedRoutine}
+                />
+            )}
         </Container>
     )
 }
