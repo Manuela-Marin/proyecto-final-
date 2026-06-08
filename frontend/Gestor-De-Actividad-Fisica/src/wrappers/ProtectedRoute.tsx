@@ -12,8 +12,15 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
+  console.log('PROTECTED ROUTE', {
+  path: window.location.pathname,
+  isAuthenticated,
+  role,
+  allowedRoles,
+});
+  
 
-  if (allowedRoles && role && !allowedRoles.includes(role)) {
+  if (allowedRoles && (!role || !allowedRoles.includes(role))) {
     return <Navigate to="/unauthorized" replace />;
   }
 

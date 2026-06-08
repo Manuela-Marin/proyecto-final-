@@ -20,25 +20,25 @@ const quickLinks = [
     {
         title: 'Mis Rutinas',
         description: 'Consulta y organiza tus rutinas de entrenamiento personalizadas.',
-        path: '/rutinas',
+        path: '/app/rutinas',
         color: 'primary.main',
     },
     {
         title: 'Ejercicios',
         description: 'Explora el catalogo completo de los ejercicios disponibles.',
-        path: '/ejercicios',
+        path: '/app/ejercicios',
         color: 'secondary.main',
     },
     {
         title: 'Eventos',
         description: 'Inscribete a los proximos eventos y actividades del gimnasio.',
-        path: '/eventos',
+        path: '/app/eventos',
         color: 'success.main',
     },
     {
         title: 'Mi Progreso',
         description: 'Visualiza la evolucion de tu rendimiento a lo largo del tiempo.',
-        path: '/progreso',
+        path: '/app/progreso',
         color: 'warning.main',
     },
 ]
@@ -60,7 +60,7 @@ export default function HomeView() {
                 <Typography variant="body1" sx={{opacity: 0.85, maxWidth:520}}>
                     Gestiona tu actividad fisica, sigue tu proceso y mantente al dia con los eventos del gimnasio desde un solo lugar.
                 </Typography>
-                <Button component={RouterLink} to="/perfil" variant="contained" sx={{mt: 3, bgcolor: 'rgba(255,255,255,0.2)', color: 'white', backdropFilter: 'blur(4px)', '&:hover': {bgcolor: 'rgba(255,255,255,0.3)'},}} endIcon={<ArrowForwardIcon/>}>
+                <Button component={RouterLink} to="/app/perfil" variant="contained" sx={{mt: 3, bgcolor: 'rgba(255,255,255,0.2)', color: 'white', backdropFilter: 'blur(4px)', '&:hover': {bgcolor: 'rgba(255,255,255,0.3)'},}} endIcon={<ArrowForwardIcon/>}>
                     Ver mi perfil
                 </Button>
             </Box>

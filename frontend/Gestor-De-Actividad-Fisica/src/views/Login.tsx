@@ -1,69 +1,95 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { authService } from '../services/authService';
+import { useState } from 'react'
+import { Navigate, Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom'
+import { Alert, Box, Button, Container, Link, Paper, Stack, TextField } from '@mui/material'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../context/store'
+import { authService } from '../services/authService'
+import PageHeader from '../components/PageHeader'
+import './AuthPages.css'
 
-const Login = () => {
-  const navigate = useNavigate();
-  
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+export default function Login() {
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  const registered = searchParams.get('registered') === '1'
+
+  if (isAuthenticated) {
+    return <Navigate to="/app" replace />
+  }
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setError(null)
+    setLoading(true)
 
     try {
-      const data = await authService.login(username, password);
-      
-      if (data.role === 'ADMIN') {
-        navigate('/admin/dashboard');
-      } else {
-        navigate('/');
-      }
-    } catch (err) {
-      console.error('Error de autenticación:', err);
-      setError('Credenciales inválidas. Por favor intenta de nuevo.');
+      await authService.login(email, password)
+      navigate('/app')
+    } catch {
+      setError('Credenciales inválidas o el usuario no existe. Por favor intenta de nuevo.')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
-    <div style={{ padding: '2rem', textAlign: 'center' }}>
-      <h2>FitApp - Control de Acceso</h2>
-      <p style={{ color: 'gray' }}>
+    <Container maxWidth="sm" className="auth-page__container">
+      <Box className="auth-page">
+        <Paper variant="outlined" className="auth-page__card">
+          <Stack spacing={2.5}>
+            <PageHeader
+              eyebrow="FitApp"
+              title="Accede a tu panel"
+              subtitle="Ingresa con tus credenciales para ver rutinas, progreso y eventos."
+            />
 
+            {registered && (
+              <Alert severity="success">
+                Tu cuenta fue creada correctamente. Ahora puedes iniciar sesión.
+              </Alert>
+            )}
 
-        
-      </p>
-      
-      <form onSubmit={handleSubmit} style={{ maxWidth: '300px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <input 
-          type="text" 
-          placeholder="Usuario" 
-          value={username} 
-          onChange={(e) => setUsername(e.target.value)}
-          required 
-        />
-        <input 
-          type="password" 
-          placeholder="Contraseña" 
-          value={password} 
-          onChange={(e) => setPassword(e.target.value)}
-          required 
-        />
-        
-        {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
-        
-        <button type="submit" disabled={loading}>
-          {loading ? 'Validando...' : 'Iniciar Sesión'}
-        </button>
-      </form>
-    </div>
-  );
-};
+            {error && <Alert severity="error">{error}</Alert>}
 
-export default Login;
+            <Box component="form" onSubmit={handleSubmit}>
+              <Stack spacing={2}>
+                <TextField
+                  label="Correo electrónico"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  fullWidth
+                />
+
+                <TextField
+                  label="Contraseña"
+                  type="password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  fullWidth
+                />
+
+                <Button type="submit" size="large" disabled={loading}>
+                  {loading ? 'Validando...' : 'Iniciar sesión'}
+                </Button>
+              </Stack>
+            </Box>
+
+            <Stack direction="row" spacing={1}>
+              <span>¿Todavía no tienes cuenta?</span>
+              <Link component={RouterLink} to="/register" underline="hover">
+                Regístrate aquí
+              </Link>
+            </Stack>
+          </Stack>
+        </Paper>
+      </Box>
+    </Container>
+  )
+}

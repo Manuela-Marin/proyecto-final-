@@ -21,6 +21,12 @@ const roleColors: Record<string, 'error' | 'warning' | 'primary'> = {
 
 export default function ProfileView() {
     const reduxAuth = useSelector((state: RootState) => state.auth)
+    const user = reduxAuth.profile ?? {
+        id: 0,
+        name: reduxAuth.user ?? 'Usuario',
+        email: 'No disponible',
+        roles: reduxAuth.role ? [reduxAuth.role] : [],
+    }
 
     const initials = user.name
         .split(' ')
