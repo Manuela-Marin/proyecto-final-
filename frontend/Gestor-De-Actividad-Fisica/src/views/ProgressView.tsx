@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import {
     Container, Grid, Card, CardContent, Typography, Box, Chip, LinearProgress, Divider,
     Button, IconButton, Dialog, DialogTitle, DialogContent, DialogActions, TextField,
-    MenuItem, Slider, Stack
+    MenuItem, Slider
 } from '@mui/material'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 import AccessTimeIcon from '@mui/icons-material/AccessTime'
@@ -41,8 +41,6 @@ export default function ProgressView() {
         (state: RootState) => state.progress,
     )
     const { data: routines } = useSelector((state: RootState) => state.routines)
-    const { user } = useSelector((state: RootState) => state.auth)
-
     // Form state
     const [open, setOpen] = useState(false)
     const [editingProgress, setEditingProgress] = useState<Progress | null>(null)
@@ -61,13 +59,15 @@ export default function ProgressView() {
     )
 
     useEffect(() => {
+        if (!profile?.id)
+            return;
         dispatch(
             fetchProgressThunk({
                 userId: profile?.id
             })
         )
         dispatch(fetchRoutinesThunk())
-    }, [dispatch, user])
+    }, [dispatch, profile?.id])
 
     const handleOpen = (progress?: Progress) => {
         if (progress) {

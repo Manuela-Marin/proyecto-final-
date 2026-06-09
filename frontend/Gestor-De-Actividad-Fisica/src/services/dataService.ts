@@ -12,7 +12,8 @@ import type {
     SportEventCreate,
     Place,
     Message,
-    MessageCreate
+    MessageCreate,
+    RoutineCreate
 } from '../types'
 
 // Exercises
@@ -56,6 +57,20 @@ export async function fetchRoutineById(id: number): Promise<Routine> {
     return response.data
 }
 
+export async function createRoutine(routine: RoutineCreate): Promise<Routine> {
+    const response = await api.post<Routine>('/rutinas', routine)
+    return response.data
+}
+
+export async function updateRoutine(id: number, routine: RoutineCreate): Promise<Routine> {
+    const response = await api.put<Routine>(`/rutinas/${id}`, routine)
+    return response.data
+}
+
+export async function deleteRoutine(id: number): Promise<void> {
+    await api.delete(`/rutinas/${id}`)
+}
+
 export async function addExerciseToRoutine(routineId: number, data: WorkoutRoutineRequest): Promise<Routine> {
     const response = await api.post<Routine>(`/rutinas/${routineId}/ejercicios`, data)
     return response.data
@@ -77,6 +92,7 @@ export async function fetchEvents(): Promise<SportEvent[]> {
     return response.data
 }
 
+
 export async function createEvent(event: SportEventCreate): Promise<SportEvent> {
     const response = await api.post<SportEvent>('/eventos', event)
     return response.data
@@ -93,7 +109,7 @@ export async function deleteEvent(id: number): Promise<void> {
 
 // Places
 export async function fetchPlaces(): Promise<Place[]> {
-    const response = await api.get<Place[]>('/places')
+    const response = await api.get<Place[]>('/lugares')
     return response.data
 }
 

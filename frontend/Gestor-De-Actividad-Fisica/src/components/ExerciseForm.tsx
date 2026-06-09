@@ -59,31 +59,38 @@ export default function ExerciseForm({
     useEffect(() => {
         if (!open) return;
 
-        setLoadingTypes(true);
+        const loadData = async () => {
+            setLoadingTypes(true);
 
-        fetchExerciseTypes()
-            .then(setTypes)
-            .finally(() => setLoadingTypes(false));
+            try {
+                const data = await fetchExerciseTypes();
+                setTypes(data);
 
-        if (initialData) {
-            setFormData({
-                name: initialData.name,
-                description: initialData.description,
-                duration: initialData.duration,
-                difficultyLevel: initialData.difficultyLevel,
-                urlVideo: initialData.urlVideo || '',
-                exerciseTypeId: initialData.exerciseType?.id || 0,
-            });
-        } else {
-            setFormData({
-                name: '',
-                description: '',
-                duration: 10,
-                difficultyLevel: 1,
-                urlVideo: '',
-                exerciseTypeId: 0,
-            });
-        }
+                if (initialData) {
+                    setFormData({
+                        name: initialData.name,
+                        description: initialData.description,
+                        duration: initialData.duration,
+                        difficultyLevel: initialData.difficultyLevel,
+                        urlVideo: initialData.urlVideo || '',
+                        exerciseTypeId: initialData.exerciseType?.id || 0,
+                    });
+                } else {
+                    setFormData({
+                        name: '',
+                        description: '',
+                        duration: 10,
+                        difficultyLevel: 1,
+                        urlVideo: '',
+                        exerciseTypeId: 0,
+                    });
+                }
+            } finally {
+                setLoadingTypes(false);
+            }
+        };
+
+        loadData();
     }, [open, initialData]);
 
     const handleChange = (

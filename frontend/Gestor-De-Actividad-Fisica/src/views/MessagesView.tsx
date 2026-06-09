@@ -34,7 +34,6 @@ import {
 import { fetchUsersThunk } from '../context/usersSlice'
 
 import PageHeader from '../components/PageHeader'
-import DataStateWrapper from '../wrappers/DataStateWrapper'
 
 import type { Message, User } from '../types'
 
@@ -46,7 +45,6 @@ export default function MessagesView() {
     const {
         inbox,
         activeConversation,
-        loading,
         submitting,
     } = useSelector((state: RootState) => state.messages)
 
@@ -293,11 +291,24 @@ export default function MessagesView() {
                                     display: 'flex',
                                     flexDirection: 'column',
                                     gap: 1,
-                                }}
-                            >
-                             
+                                }}>
 
-
+                                {activeConversation?.map((msg) => {
+                                    const isMine = msg.sender.name === currentName
+                                    return (
+                                        <Box
+                                            key={msg.id}
+                                            sx={{
+                                                alignSelf: isMine ? 'flex-end' : 'flex-start',
+                                                bgcolor: isMine ? 'primary.main' : 'background.paper',
+                                                color: isMine ? 'primary.contrastText' : 'text.primary',
+                                                px: 2, py: 1, borderRadius: 2, maxWidth: '70%',
+                                            }}
+                                        >
+                                            <Typography variant="body2">{msg.content}</Typography>
+                                        </Box>
+                                    )
+                                })}
 
                             </Box>
 

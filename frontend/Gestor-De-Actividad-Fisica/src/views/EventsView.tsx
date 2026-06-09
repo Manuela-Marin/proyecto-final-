@@ -136,6 +136,7 @@ export default function EventsView() {
 
             {/* Form Dialog */}
             <EventForm 
+                key={editingEvent?.id ?? 'new'}
                 open={formOpen}
                 onClose={() => setFormOpen(false)}
                 onSubmit={handleFormSubmit}

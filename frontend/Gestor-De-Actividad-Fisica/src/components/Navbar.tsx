@@ -1,9 +1,11 @@
-import { Link as RouterLink, useLocation } from 'react-router-dom'
-import { AppBar, Toolbar, Typography, Button, Box, Avatar, Container, IconButton } from '@mui/material'
+import { Link as RouterLink, useLocation, useNavigate} from 'react-router-dom'
+import { AppBar, Toolbar, Typography, Button, Box, Avatar, Container, Menu, MenuItem} from '@mui/material'
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter"
-import { useSelector } from 'react-redux'
-import type { RootState } from '../context/store'
+import { useSelector, useDispatch } from 'react-redux'
+import { persistor, type RootState} from '../context/store'
 import NotificationBell from './NotificationBell'
+import { useState } from 'react'
+import { logout } from '../context/authSlice'
 
 const navItems = [
     { label: 'Ejercicios', path: '/app/ejercicios'},
@@ -17,6 +19,17 @@ export default function Navbar() {
     const location = useLocation()
     const auth = useSelector((state: RootState) => state.auth)
     const homePath = location.pathname.startsWith('/app') ? '/app' : '/'
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+
+    
+    const handleLogout = () => {
+        dispatch(logout())
+        persistor.purge()        
+        setAnchorEl(null)
+        navigate('/login')
+    }
 
     return (
         <AppBar position="sticky" color="default" elevation={0} sx={{borderBottom: 1, borderColor: 'divider', bgcolor:'background.paper'}}>
@@ -44,16 +57,29 @@ export default function Navbar() {
                     <Box sx={{flexGrow: {xs: 1, md: 0}}}/>
                     {auth.isAuthenticated && <NotificationBell />}
                     {auth.isAuthenticated ? (
-                        <Button component={RouterLink} to="/app/perfil" sx={{textTransform: 'none', gap: 1,}} color="inherit">
-                            <Avatar sx={{width: 32, height: 32, bgcolor: 'primary.main', fontSize: 14}}>
-                                {auth.user?.charAt(0) ?? 'U'}
-                            </Avatar>
-                            <Box sx={{display: {xs: 'none', sm: 'block'}, textAlign: 'left'}}>
-                                <Typography variant="body2" sx={{fontWeight: 600, lineHeight: 1.1}}>
-                                    {auth.user ?? 'Usuario'}
-                                </Typography>
-                            </Box>
-                        </Button>
+                        <>
+                            <Button onClick={(e) => setAnchorEl(e.currentTarget)} sx={{ textTransform: 'none', gap: 1 }} color="inherit">
+                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main', fontSize: 14 }}>
+                                    {auth.user?.charAt(0) ?? 'U'}
+                                </Avatar>
+
+                                <Box sx={{ display: { xs: 'none', sm: 'block' }, textAlign: 'left' }}>
+                                    <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.1 }}>
+                                        {auth.user ?? 'Usuario'}
+                                    </Typography>
+                                </Box>
+                            </Button>
+
+                            <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                                <MenuItem component={RouterLink} to="/app/perfil">
+                                    Perfil
+                                </MenuItem>
+
+                                <MenuItem onClick={handleLogout}>
+                                    Cerrar sesión
+                                </MenuItem>
+                            </Menu>
+                        </>
                     ) : (
                         <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
                             <Button component={RouterLink} to="/login" color="inherit">

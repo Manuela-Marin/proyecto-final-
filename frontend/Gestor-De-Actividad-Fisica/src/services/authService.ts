@@ -51,8 +51,8 @@ export const authService = {
 
       const decoded = jwtDecode<JwtPayload>(token);
 
-      console.log('LOGIN RESPONSE:', response.data);
-      console.log('JWT DECODED:', decoded);
+      console.warn('LOGIN RESPONSE:', response.data);
+      console.warn('JWT DECODED:', decoded);
 
       const role =
         decoded.authorities

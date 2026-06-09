@@ -1,12 +1,13 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { fetchRoutines, fetchRoutineById, addExerciseToRoutine, updateRoutineExercise, removeExerciseFromRoutine } from '../services/dataService'
-import type { Routine, WorkoutRoutineRequest } from '../types'
+import { fetchRoutines, fetchRoutineById, addExerciseToRoutine, updateRoutineExercise, removeExerciseFromRoutine, updateRoutine, deleteRoutine, createRoutine } from '../services/dataService'
+import type { Routine, RoutineCreate, WorkoutRoutineRequest } from '../types'
 
 interface RoutinesState {
     data: Routine[]
     currentRoutine: Routine | null
     loading: boolean
     error: string | null
+    submitting: boolean
 }
 
 const initialState: RoutinesState = {
@@ -14,6 +15,7 @@ const initialState: RoutinesState = {
     currentRoutine: null,
     loading: false,
     error: null,
+    submitting: false,
 }
 
 export const fetchRoutinesThunk = createAsyncThunk('routines/fetch', async () => {
@@ -23,6 +25,19 @@ export const fetchRoutinesThunk = createAsyncThunk('routines/fetch', async () =>
 export const fetchRoutineByIdThunk = createAsyncThunk('routines/fetchById', async (id: number) => {
     return await fetchRoutineById(id)
 })
+
+export const createRoutineThunk = createAsyncThunk('routines/create', async (routine: RoutineCreate) => {
+    return await createRoutine(routine)
+})
+
+export const updateRoutineThunk = createAsyncThunk('routines/update', async ({ id, routine }: { id: number, routine: RoutineCreate }) => {
+    return await updateRoutine(id, routine)
+})
+export const deleteRoutineThunk = createAsyncThunk('routines/delete', async (id: number) => {
+    await deleteRoutine(id)
+    return id
+})
+
 
 export const addExerciseToRoutineThunk = createAsyncThunk(
     'routines/addExercise',

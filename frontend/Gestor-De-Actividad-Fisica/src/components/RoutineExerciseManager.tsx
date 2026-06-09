@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import {
     Dialog,
     DialogTitle,
@@ -153,7 +153,7 @@ export default function RoutineExerciseManager({ open, onClose, routine }: Routi
                 <Typography variant="subtitle2" gutterBottom>Lista de Ejercicios ({routine.exercises?.length || 0})</Typography>
                 <List>
                     {routine.exercises?.map((wr) => (
-                        <React.Fragment key={wr.exercise.id}>
+                        <Fragment key={wr.exercise.id}>
                             <ListItem>
                                 <ListItemText
                                     primary={wr.exercise.name}
@@ -184,7 +184,7 @@ export default function RoutineExerciseManager({ open, onClose, routine }: Routi
                                 </ListItemSecondaryAction>
                             </ListItem>
                             <Divider />
-                        </React.Fragment>
+                        </Fragment>
                     ))}
                 </List>
             </DialogContent>
@@ -195,4 +195,3 @@ export default function RoutineExerciseManager({ open, onClose, routine }: Routi
     );
 }
 
-import React from 'react'; // Necesario para React.Fragment

@@ -31,6 +31,12 @@ export interface Routine {
     exercises?: WorkoutRoutine[]
 }
 
+export interface RoutineCreate {
+    name: string
+    description: string
+    isPredefined: boolean
+}
+
 export interface WorkoutRoutine {
     exercise: Exercise
     repetitions: number
