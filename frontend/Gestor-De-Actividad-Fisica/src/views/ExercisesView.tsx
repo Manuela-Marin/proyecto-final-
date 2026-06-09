@@ -1,12 +1,12 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { Container, Grid, TextField, InputAdornment, Box, Chip, Stack, Button, IconButton, Typography, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
 import AddIcon from '@mui/icons-material/Add'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
-import { useSelector, useDispatch } from 'react-redux'
-import type { AppDispatch, RootState } from '../context/store'
-import { fetchExercisesThunk, createExerciseThunk, updateExerciseThunk, deleteExerciseThunk } from '../context/exercisesSlice'
+import { useSelector} from 'react-redux'
+import type { RootState } from '../context/store'
+import { useExercises, useCreateExercise, useUpdateExercise, useDeleteExercise } from '../hooks/useExercises'
 import ExerciseCard from '../components/ExerciseCard'
 import PageHeader from '../components/PageHeader'
 import DataStateWrapper from '../wrappers/DataStateWrapper'
@@ -22,10 +22,12 @@ const DIFFICULTY_LABELS: Record<number, string> = {
 }
 
 export default function ExercisesView() {
-    const dispatch = useDispatch<AppDispatch>()
-    const { data: exercises, loading, error, submitting } = useSelector(
-        (state: RootState) => state.exercises,
-    )
+    const { data: exercises, isLoading, isError, error, refetch } = useExercises()
+    const createMutation = useCreateExercise()
+    const updateMutation = useUpdateExercise()
+    const deleteMutation = useDeleteExercise()
+
+    const submitting = createMutation.isPending || updateMutation.isPending
     const { role } = useSelector(
         (state: RootState) => state.auth
     )
@@ -41,10 +43,6 @@ export default function ExercisesView() {
     const [editingExercise, setEditingExercise] = useState<Exercise | null>(null)
     const [deleteId, setDeleteId] = useState<number | null>(null)
 
-    useEffect(() => {
-        dispatch(fetchExercisesThunk())
-    }, [dispatch])
-
     const filtered = useMemo(() => {
         if (!exercises) return []
         return exercises.filter((ex) => {
@@ -59,9 +57,9 @@ export default function ExercisesView() {
 
     const handleFormSubmit = async (data: ExerciseCreate) => {
         if (editingExercise) {
-            await dispatch(updateExerciseThunk({ id: editingExercise.id, exercise: data }))
+            await updateMutation.mutateAsync({ id: editingExercise.id, exercise: data })
         } else {
-            await dispatch(createExerciseThunk(data))
+           await createMutation.mutateAsync(data)
         }
         setFormOpen(false)
         setEditingExercise(null)
@@ -69,7 +67,7 @@ export default function ExercisesView() {
 
     const handleDelete = async () => {
         if (deleteId) {
-            await dispatch(deleteExerciseThunk(deleteId))
+            await deleteMutation.mutateAsync(deleteId)
             setDeleteId(null)
         }
     }
@@ -112,7 +110,7 @@ export default function ExercisesView() {
                 </Stack>
             </Box>
 
-            <DataStateWrapper loading={loading} error={error} isEmpty={filtered.length === 0} emptyMessage="No se encontraron ejercicios con los filtros aplicados." onRetry={() => dispatch(fetchExercisesThunk())}>
+            <DataStateWrapper loading={isLoading} error={isError ? (error?.message || 'Error al cargar ejercicios') : null} isEmpty={filtered.length === 0} emptyMessage="No se encontraron ejercicios con los filtros aplicados." onRetry={() => refetch()}>
                 <Grid container spacing={3}>
                     {filtered.map((exercise) => (
                         <Grid size={{ xs: 12, sm: 6, md: 4 }} key={exercise.id}>
