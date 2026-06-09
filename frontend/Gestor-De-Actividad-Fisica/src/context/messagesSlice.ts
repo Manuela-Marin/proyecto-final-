@@ -48,6 +48,17 @@ const messagesSlice = createSlice({
         reset: () => initialState,
         clearActiveConversation: (state) => {
             state.activeConversation = []
+        },
+        messageReceived: (state, action: PayloadAction<Message>) => {
+            const msg = action.payload
+            const existsInConversation = state.activeConversation.some(m => m.id === msg.id)
+            if (!existsInConversation) {
+                state.activeConversation.push(msg)
+            }
+            const existsInInbox = state.inbox.some(m => m.id === msg.id)
+            if (!existsInInbox) {
+                state.inbox.unshift(msg)
+            }
         }
     },
     extraReducers: (builder) => {
@@ -83,4 +94,4 @@ const messagesSlice = createSlice({
 })
 
 export const messagesReducer = messagesSlice.reducer
-export const { reset: resetMessages, clearActiveConversation } = messagesSlice.actions
+export const { reset: resetMessages, clearActiveConversation, messageReceived } = messagesSlice.actions

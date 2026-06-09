@@ -6,6 +6,7 @@ import com.icesi.tallerJPA.api.mappers.MessageMapper;
 import com.icesi.tallerJPA.service.MessageService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,15 +18,24 @@ public class MessageRestController {
 
     private final MessageService messageService;
     private final MessageMapper messageMapper;
+    private final SimpMessagingTemplate messagingTemplate;
 
-    public MessageRestController(MessageService messageService, MessageMapper messageMapper) {
+    public MessageRestController(MessageService messageService, MessageMapper messageMapper, SimpMessagingTemplate messagingTemplate) {
         this.messageService = messageService;
         this.messageMapper = messageMapper;
+        this.messagingTemplate = messagingTemplate;
     }
 
     @PostMapping
     public ResponseEntity<MessageDTO> sendMessage(@Valid @RequestBody MessageCreateDTO dto) {
-        return ResponseEntity.ok(messageMapper.toDTO(messageService.sendMessage(dto.getReceiverId(), dto.getContent())));
+        MessageDTO saved = messageMapper.toDTO(messageService.sendMessage(dto.getReceiverId(), dto.getContent()));
+        if (saved.getReceiver() != null) {
+            messagingTemplate.convertAndSend("/topic/messages/" + saved.getReceiver().getId(), saved);
+        }
+        if (saved.getSender() != null) {
+            messagingTemplate.convertAndSend("/topic/messages/" + saved.getSender().getId(), saved);
+        }
+        return ResponseEntity.ok(saved);
     }
 
     @GetMapping("/conversation/{otherUserId}")

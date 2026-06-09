@@ -29,9 +29,11 @@ import {
     fetchInboxThunk,
     fetchConversationThunk,
     sendMessageThunk,
+    messageReceived,
 } from '../context/messagesSlice'
 
 import { fetchUsersThunk } from '../context/usersSlice'
+import { connectMessages } from '../services/websocketService'
 
 import PageHeader from '../components/PageHeader'
 
@@ -55,6 +57,7 @@ export default function MessagesView() {
     const {
         user: currentUser,
         profile,
+        token,
     } = useSelector((state: RootState) => state.auth)
 
     const [tab, setTab] = useState(0)
@@ -69,6 +72,22 @@ export default function MessagesView() {
         dispatch(fetchInboxThunk())
         dispatch(fetchUsersThunk())
     }, [dispatch])
+
+    useEffect(() => {
+        if (!profile?.id) return
+        
+        const disconnect = connectMessages(
+            profile.id,
+            token,
+            (incoming) => {
+                dispatch(messageReceived(incoming))
+            }
+        )
+
+        return () => {
+            disconnect()
+        }
+    }, [dispatch, profile?.id, token])
 
     useEffect(() => {
         if (scrollRef.current) {
